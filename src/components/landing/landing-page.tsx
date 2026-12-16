@@ -4,15 +4,15 @@ const navItems = ["Nav 1", "Nav 2", "Nav 3", "Nav 4"];
 
 export function LandingPage() {
   return (
-    <div className="flex min-h-screen flex-col leading-[normal] lg:min-h-[1396px]">
-      <header className="flex items-center justify-between bg-lofi-nav px-6 py-4">
-        <div aria-hidden className="h-6 w-[110px] bg-lofi-logo" />
+    <div className="flex min-h-screen flex-col font-body leading-[normal] lg:min-h-[1396px]">
+      <header className="flex items-center justify-between gap-4 bg-lofi-nav px-6 py-4">
+        <div aria-hidden className="h-6 w-[110px] min-w-0 bg-lofi-logo" />
         <nav className="hidden gap-8 bg-white text-sm leading-[17px] text-lofi-text md:flex">
           {navItems.map((item) => (
             <span key={item}>{item}</span>
           ))}
         </nav>
-        <div className="flex items-center justify-end gap-6 text-sm leading-[17px] lg:w-[466.67px]">
+        <div className="flex items-center shrink-0 justify-end gap-4 text-sm leading-[17px] whitespace-nowrap sm:gap-6 lg:w-[466.67px]">
           <Link href="/login" className="text-[#000100]">
             Sign In
           </Link>
