@@ -30,15 +30,29 @@ Every designed login state can be opened directly with `/login?view=`:
 `password-filled`, `password-error`, `create`, `create-filled`, `create-error`,
 `reset`, `inbox`, `otp`, `otp-filled`, `otp-error`.
 
+Profile setup works the same way with `/onboarding/profile?view=`:
+`empty`, `filled`, `photo`, `photo-large`, `photo-required`, `username-taken`,
+`crop`, `upload-failed`.
+
+To see the errors by hand: the usernames `maya`, `mayachen`, `admin`, `creator`
+and `creators` are taken, files over 5MB are rejected, and a damaged image shows
+"Upload failed".
+
 ## Assumptions
 
 - The design covers desktop (1440px) only. Smaller screens adapt the same layout.
 - Google and Apple sign-in are mocked and continue straight to profile setup.
 
+- The design shows a message for large files only. Other file types get a
+  matching "isn't supported" message.
+- The crop screen uses a neutral sample photo instead of the one in the design.
+- The website preview is a picture of the creator's site: it scrolls and follows
+  the chosen color and font, but its own buttons do nothing.
+
 ## Progress
 
 - [x] Landing page
 - [x] Login and registration
-- [ ] Profile and website setup
+- [x] Profile and website setup
 - [ ] Bookings
 - [ ] Availability

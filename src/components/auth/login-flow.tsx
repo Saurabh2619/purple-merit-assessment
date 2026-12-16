@@ -27,13 +27,7 @@ import {
 } from "@/lib/mock-auth";
 
 type Step =
-  | "email"
-  | "phone"
-  | "password"
-  | "create"
-  | "reset"
-  | "inbox"
-  | "otp";
+  "email" | "phone" | "password" | "create" | "reset" | "inbox" | "otp";
 
 type FlowState = {
   step: Step;
