@@ -13,7 +13,21 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. For a production build: `npm run build` then
+`npm start`.
+
+## The journey
+
+1. Landing page (`/`) → **Join as a Creator** or **Sign In**.
+2. Login or sign up (`/login`) with email, phone or Google/Apple.
+3. Profile setup (`/onboarding/profile`): name, username and photo with crop.
+4. Website look (`/onboarding/website`): pick a color and font, with a live
+   preview.
+5. Bookings intro (`/bookings/intro`) → **Set up bookings**.
+6. Availability (`/bookings/availability`): weekly hours, days off and booking
+   rules.
+7. Bookings (`/bookings`): accept or decline requests, upcoming calls and the
+   next call. Home (`/home`) shows the call alerts.
 
 ## Demo login
 
@@ -61,7 +75,6 @@ Hours, booking rules and days off are kept in the browser after saving.
 
 - The design covers desktop (1440px) only. Smaller screens adapt the same layout.
 - Google and Apple sign-in are mocked and continue straight to profile setup.
-
 - The design shows a message for large files only. Other file types get a
   matching "isn't supported" message.
 - The crop screen uses a neutral sample photo instead of the one in the design.
@@ -78,6 +91,13 @@ Hours, booking rules and days off are kept in the browser after saving.
 - The calendar treats Oct 12, 2026 as today, to match the dates in the design.
 - "Remind me in 5 min" brings the call-started alert back after 5 seconds, so
   the flow can be seen without waiting.
+
+## Folders
+
+- `src/app`: one folder per page.
+- `src/components`: screens and their parts, grouped by flow (`auth`,
+  `onboarding`, `dashboard`, `bookings`, `availability`, `ui`).
+- `src/lib`: mock data and browser storage helpers.
 
 ## Progress
 
