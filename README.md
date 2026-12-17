@@ -38,6 +38,14 @@ To see the errors by hand: the usernames `maya`, `mayachen`, `admin`, `creator`
 and `creators` are taken, files over 5MB are rejected, and a damaged image shows
 "Upload failed".
 
+Bookings:
+
+- `/bookings/intro`: the first-time intro.
+- `/bookings`: requests, upcoming calls and the next call. Add `?view=` with
+  `panel` (request details), `decline` (decline popup), `declined` (refund
+  message with Undo), `join` (join window open) or `live` (call started).
+- `/home?view=reminder` and `/home?view=live`: the two call notifications.
+
 ## Assumptions
 
 - The design covers desktop (1440px) only. Smaller screens adapt the same layout.
@@ -48,11 +56,17 @@ and `creators` are taken, files over 5MB are rejected, and a damaged image shows
 - The crop screen uses a neutral sample photo instead of the one in the design.
 - The website preview is a picture of the creator's site: it scrolls and follows
   the chosen color and font, but its own buttons do nothing.
+- The Bookings screens in the design differ slightly from each other (extra
+  cards, a Brands/Fans switch). One consistent page is used, with each designed
+  state shown on top of it.
+- People in the bookings list show their first letter instead of a photo.
+- "Remind me in 5 min" brings the call-started alert back after 5 seconds, so
+  the flow can be seen without waiting.
 
 ## Progress
 
 - [x] Landing page
 - [x] Login and registration
 - [x] Profile and website setup
-- [ ] Bookings
+- [x] Bookings
 - [ ] Availability
