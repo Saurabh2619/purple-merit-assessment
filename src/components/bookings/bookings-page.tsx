@@ -220,7 +220,7 @@ export function BookingsPage() {
             </p>
           </div>
           <Link
-            href="/bookings/availability"
+            href="/bookings/availability?mode=manage"
             className="flex h-[42px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-border-default bg-white px-[18px] text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle"
           >
             <CalendarIcon size={16} aria-hidden />

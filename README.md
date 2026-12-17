@@ -46,6 +46,17 @@ Bookings:
   message with Undo), `join` (join window open) or `live` (call started).
 - `/home?view=reminder` and `/home?view=live`: the two call notifications.
 
+Availability:
+
+- `/bookings/availability`: first-time setup (from the intro). Add `?view=`
+  with `add` (adding hours), `copy` (copy hours), `copy-full` (copy when most
+  days already match), `saving` or `saved`.
+- `/bookings/availability?mode=manage`: the "Availability & pricing" page
+  opened from Bookings. Views: `unavailable` (pick days off), `leave` and
+  `switch` (unsaved changes).
+
+Hours, booking rules and days off are kept in the browser after saving.
+
 ## Assumptions
 
 - The design covers desktop (1440px) only. Smaller screens adapt the same layout.
@@ -60,6 +71,11 @@ Bookings:
   cards, a Brands/Fans switch). One consistent page is used, with each designed
   state shown on top of it.
 - People in the bookings list show their first letter instead of a photo.
+- The Availability screens come in two versions in the design: a plain
+  "Availability" page and an "Availability & pricing" page with tabs. The plain
+  one is used for first-time setup and the tabbed one when managing from
+  Bookings. The Pricing tab has no design, so it shows a simple price list.
+- The calendar treats Oct 12, 2026 as today, to match the dates in the design.
 - "Remind me in 5 min" brings the call-started alert back after 5 seconds, so
   the flow can be seen without waiting.
 
@@ -69,4 +85,4 @@ Bookings:
 - [x] Login and registration
 - [x] Profile and website setup
 - [x] Bookings
-- [ ] Availability
+- [x] Availability
