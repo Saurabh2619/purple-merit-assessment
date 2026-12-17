@@ -74,6 +74,9 @@ Hours, booking rules and days off are kept in the browser after saving.
 ## Assumptions
 
 - The design covers desktop (1440px) only. Smaller screens adapt the same layout.
+- The landing page in the design is a grey placeholder sketch. The home page
+  (`/`) is a finished landing page in the same style as the rest of the app,
+  and the sketch is kept exactly as designed behind the login popup.
 - Google and Apple sign-in are mocked and continue straight to profile setup.
 - The design shows a message for large files only. Other file types get a
   matching "isn't supported" message.

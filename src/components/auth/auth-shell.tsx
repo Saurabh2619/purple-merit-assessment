@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { LandingPage } from "@/components/landing/landing-page";
+import { LofiLanding } from "@/components/landing/lofi-landing";
 
 type AuthShellProps = {
   children: ReactNode;
@@ -28,7 +28,7 @@ export function AuthShell({
           backdrop === "light" ? "blur-[2px]" : "blur-[9px]"
         }`}
       >
-        <LandingPage />
+        <LofiLanding />
       </div>
       <div
         className={`absolute inset-0 ${
