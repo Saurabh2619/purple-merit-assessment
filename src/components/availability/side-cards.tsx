@@ -31,7 +31,7 @@ export function AwayCard({
         {away.map((item) => (
           <li
             key={item.id}
-            className="flex h-[54px] items-center gap-3.5 rounded-[10px] bg-[#f5f6f9] pr-3 pl-3.5"
+            className="flex h-[54px] items-center gap-3.5 rounded-[10px] bg-[#f5f6f9] pr-1.5 pl-3.5"
           >
             <span className="flex w-[41px] flex-col items-center">
               <span className="text-[10px] leading-3 text-text-tertiary uppercase">
@@ -79,7 +79,7 @@ export function RulesCard({
   onChange: (rules: Rules) => void;
 }) {
   return (
-    <section className="rounded-2xl border border-border-default bg-white px-5 pt-[21px] pb-5">
+    <section className="rounded-2xl border border-border-default bg-white px-5 pt-[21px] pb-[15px]">
       <h2 className="text-[15px] leading-5 font-semibold text-ink">
         Booking rules
       </h2>
@@ -115,7 +115,7 @@ export function RulesCard({
       <button
         type="button"
         onClick={() => onChange(DEFAULT_RULES)}
-        className="mt-[21px] text-xs leading-4 font-semibold text-ink hover:underline"
+        className="mt-[15px] text-xs leading-4 font-semibold text-ink hover:underline"
       >
         Reset to recommended
       </button>
@@ -133,7 +133,7 @@ export function BarterCard() {
         Whether brands can offer you a product-exchange deal instead of a paid
         one — based on your Instagram follower count.
       </p>
-      <p className="mt-[11px] flex items-start gap-2 text-[13px] leading-4 font-semibold text-ink">
+      <p className="mt-[11px] flex items-start gap-2 text-[13px] leading-4 font-semibold text-ink lg:-mr-5 lg:whitespace-nowrap">
         <span className="mt-[5px] size-[7px] shrink-0 rounded-full bg-ink" />
         Available to you — under 10,000 Instagram followers
       </p>

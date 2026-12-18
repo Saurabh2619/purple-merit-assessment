@@ -338,7 +338,7 @@ export function AvailabilityPage() {
               />
               <select
                 defaultValue="Asia/Kolkata (IST)"
-                className="h-[39px] w-[184px] cursor-pointer appearance-none rounded-[10px] border border-border-default bg-white pr-8 pl-[35px] text-sm font-medium text-ink outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                className="h-[39px] w-[180px] cursor-pointer appearance-none rounded-[10px] border border-border-default bg-white pr-8 pl-[35px] text-[13px] font-medium text-ink outline-none focus-visible:ring-2 focus-visible:ring-ink"
               >
                 <option>Asia/Kolkata (IST)</option>
                 <option>Asia/Dubai (GST)</option>
@@ -372,7 +372,7 @@ export function AvailabilityPage() {
           <div
             role="tablist"
             aria-label="Settings"
-            className="mt-[31px] flex w-fit gap-1 rounded-xl border border-border-default p-1"
+            className="mt-[23px] flex w-fit gap-1 rounded-xl border border-border-default p-1"
           >
             {(
               [
@@ -390,7 +390,7 @@ export function AvailabilityPage() {
                   if (key === "pricing" && dirty) setGuard({ reason: "pricing" });
                   else setTab(key);
                 }}
-                className={`flex h-[34px] items-center gap-2 rounded-lg px-[18px] text-sm font-medium transition-colors ${
+                className={`flex h-9 items-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors ${
                   tab === key ? "bg-ink text-white" : "text-text-secondary hover:text-ink"
                 }`}
               >

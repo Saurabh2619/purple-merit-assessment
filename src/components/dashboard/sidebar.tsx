@@ -64,39 +64,39 @@ export function Sidebar({ active }: { active: "Home" | "Bookings" }) {
   const email = account.email || "karinadang.design@gmail.com";
 
   return (
-    <aside className="flex h-full w-full flex-col gap-5 border-r border-[#f0eeeb] bg-[#f5f6f9] px-5 pt-6 pb-6 lg:w-[266px]">
-      <Link href="/" className="flex items-center gap-2 px-px">
+    <aside className="flex h-full w-full flex-col border-r border-[#f0eeeb] bg-[#f5f6f9] px-[21px] pt-[25px] pb-[25px] lg:w-[266px]">
+      <Link href="/" className="flex items-center gap-2">
         <span className="size-6 rounded-[6px] bg-ink" aria-hidden />
         <span className="text-base leading-5 font-semibold text-ink">
           Creators.app
         </span>
       </Link>
 
-      <div className="-mt-[3px] flex flex-col gap-[11px]">
-        <p className="text-[11px] leading-[14px] font-medium text-text-tertiary uppercase">
+      <div className="mt-[23px] flex flex-col gap-[14px]">
+        <p className="text-xs leading-[17px] text-text-tertiary uppercase">
           Your website
         </p>
         <Link
           href="/onboarding/website"
           className="flex h-[55px] items-center gap-2.5 rounded-[10px] border border-border-default bg-white px-3 transition-colors hover:bg-surface-subtle"
         >
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#28272d] text-[12px] font-medium text-white">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#28272d] text-[11px] font-medium text-white">
             {initials}
           </span>
-          <span className="min-w-0 flex-1 truncate text-[13px] leading-4 text-text-primary">
+          <span className="min-w-0 flex-1 truncate text-[13px] leading-4 font-medium text-text-primary">
             creators.app/{username}
           </span>
           <CaretRightIcon size={14} className="shrink-0 text-text-tertiary" />
         </Link>
       </div>
 
-      <nav aria-label="Dashboard" className="flex flex-col gap-[19px] pt-[11px]">
+      <nav aria-label="Dashboard" className="mt-6 flex flex-col gap-[23px]">
         {GROUPS.map((group) => (
-          <div key={group.title} className="flex flex-col gap-[5px]">
-            <p className="px-2.5 text-[11px] leading-[14px] font-medium text-text-tertiary uppercase">
+          <div key={group.title} className="flex flex-col gap-2">
+            <p className="px-2.5 text-xs leading-[17px] text-text-tertiary uppercase">
               {group.title}
             </p>
-            <ul className="flex flex-col gap-px">
+            <ul className="flex flex-col gap-0.5">
               {group.items.map(({ label, href, icon: Icon, badge }) => {
                 const current = label === active;
                 return (
@@ -104,16 +104,16 @@ export function Sidebar({ active }: { active: "Home" | "Bookings" }) {
                     <Link
                       href={href}
                       aria-current={current ? "page" : undefined}
-                      className={`flex h-11 items-center gap-2.5 rounded-lg border px-2.5 text-base leading-5 text-text-primary transition-colors ${
+                      className={`flex items-center gap-2.5 rounded-lg px-2.5 text-base leading-5 text-text-primary transition-colors ${
                         current
-                          ? "border-border-default bg-white"
-                          : "border-transparent hover:bg-white/70"
+                          ? "h-11 border border-border-default bg-white"
+                          : "h-[42px] hover:bg-white/70"
                       }`}
                     >
                       <Icon size={16} className="shrink-0 text-text-secondary" />
                       <span className="flex-1">{label}</span>
                       {badge ? (
-                        <span className="flex size-[18px] items-center justify-center rounded-full bg-[#e5484d] text-[10px] leading-none font-semibold text-white">
+                        <span className="flex size-[18px] items-center justify-center rounded-full bg-[#e5484d] text-[11px] leading-none font-medium text-white">
                           {badge}
                         </span>
                       ) : null}
@@ -128,9 +128,9 @@ export function Sidebar({ active }: { active: "Home" | "Bookings" }) {
 
       <button
         type="button"
-        className="mt-auto flex h-[62px] items-center gap-2.5 rounded-[10px] border border-border-default bg-white px-3 text-left"
+        className="mt-auto flex h-[63px] items-center gap-2.5 rounded-[10px] border border-border-default bg-white px-3 text-left"
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#28272d] text-[12px] font-medium text-white">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#28272d] text-[11px] font-medium text-white">
           {name
             .split(" ")
             .map((part) => part[0])
@@ -138,17 +138,17 @@ export function Sidebar({ active }: { active: "Home" | "Bookings" }) {
             .slice(0, 2)
             .toUpperCase()}
         </span>
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-[15px] leading-5 text-text-primary">
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <span className="truncate text-sm leading-5 font-medium text-text-primary">
             {name}
           </span>
-          <span className="truncate text-[11px] leading-[14px] text-text-tertiary">
+          <span className="overflow-hidden text-[11px] leading-[14px] whitespace-nowrap text-text-tertiary">
             {email}
           </span>
         </span>
-        <span className="flex flex-col text-text-tertiary" aria-hidden>
-          <CaretUpIcon size={12} />
-          <CaretDownIcon size={12} />
+        <span className="flex flex-col gap-1 text-text-tertiary" aria-hidden>
+          <CaretUpIcon size={14} />
+          <CaretDownIcon size={14} />
         </span>
       </button>
     </aside>

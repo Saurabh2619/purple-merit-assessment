@@ -56,7 +56,7 @@ Bookings:
 
 - `/bookings/intro`: the first-time intro.
 - `/bookings`: requests, upcoming calls and the next call. Add `?view=` with
-  `panel` (request details), `decline` (decline popup), `declined` (refund
+  `simple` (without the top stats), `panel` (request details), `decline` (decline popup), `declined` (refund
   message with Undo), `join` (join window open) or `live` (call started).
 - `/home?view=reminder` and `/home?view=live`: the two call notifications.
 
@@ -75,8 +75,9 @@ Hours, booking rules and days off are kept in the browser after saving.
 
 - The design covers desktop (1440px) only. Smaller screens adapt the same layout.
 - The landing page in the design is a grey placeholder sketch. The home page
-  (`/`) is a finished landing page in the same style as the rest of the app,
-  and the sketch is kept exactly as designed behind the login popup.
+  (`/`) keeps its layout (top bar, centred headline, two buttons, one wide
+  image) with real text and a real picture, plus a short row of features. The
+  sketch itself is kept as designed behind the login popup.
 - Google and Apple sign-in are mocked and continue straight to profile setup.
 - The design shows a message for large files only. Other file types get a
   matching "isn't supported" message.
@@ -84,8 +85,10 @@ Hours, booking rules and days off are kept in the browser after saving.
 - The website preview is a picture of the creator's site: it scrolls and follows
   the chosen color and font, but its own buttons do nothing.
 - The Bookings screens in the design differ slightly from each other (extra
-  cards, a Brands/Fans switch). One consistent page is used, with each designed
-  state shown on top of it.
+  cards, a Brands/Fans switch). Each `?view=` link shows the parts drawn in its
+  own screen; normal use stays on one consistent page.
+- The sidebar also varies between screens in the design (white or grey, fewer
+  links). The grey version with all links is used everywhere.
 - People in the bookings list show their first letter instead of a photo.
 - The Availability screens come in two versions in the design: a plain
   "Availability" page and an "Availability & pricing" page with tabs. The plain

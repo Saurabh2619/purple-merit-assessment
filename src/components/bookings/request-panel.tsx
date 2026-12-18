@@ -27,13 +27,13 @@ function Row({
       <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#f5f6f9] text-text-secondary">
         {icon}
       </span>
-      <div className="flex flex-col pt-0.5">
+      <div className="flex flex-col">
         <p className="text-xs leading-4 text-text-tertiary">{label}</p>
-        <p className="mt-[3px] text-[15px] leading-5 font-semibold text-ink">
+        <p className="mt-0.5 text-sm leading-[18px] font-semibold text-ink">
           {value}
         </p>
         {note ? (
-          <p className="mt-[3px] text-xs leading-[17px] text-[#8a8a94]">{note}</p>
+          <p className="mt-0.5 text-xs leading-[17px] text-[#8a8a94]">{note}</p>
         ) : null}
       </div>
     </div>
@@ -80,7 +80,7 @@ export function RequestPanel({
             <span className="flex size-[50px] shrink-0 items-center justify-center rounded-full bg-[#f5f6f9] text-xl font-medium text-ink">
               {request.name[0]}
             </span>
-            <div className="flex min-w-0 flex-1 flex-col pt-[3px]">
+            <div className="flex min-w-0 flex-1 flex-col pt-1">
               <h2
                 id="request-panel-title"
                 className="text-lg leading-6 font-semibold text-ink"
@@ -107,7 +107,7 @@ export function RequestPanel({
             </button>
           </div>
 
-          <div className="flex flex-col gap-[14px] pt-[21px]">
+          <div className="flex flex-col gap-[14px] pt-[19px]">
             <Row
               icon={
                 request.kind === "Video" ? (
@@ -137,11 +137,11 @@ export function RequestPanel({
             />
           </div>
 
-          <div className="mt-[22px] mb-6 rounded-xl bg-[#f5f6f9] px-4 pt-[15px] pb-4">
+          <div className="mt-[22px] mb-6 rounded-xl bg-[#f5f6f9] px-4 pt-3.5 pb-4">
             <p className="text-xs leading-4 font-semibold text-text-secondary">
               Message from {request.firstName}
             </p>
-            <p className="mt-1.5 text-sm leading-[21px] text-text-primary">
+            <p className="mt-1.5 text-sm leading-[22px] text-text-primary">
               “{request.fullMessage}”
             </p>
           </div>

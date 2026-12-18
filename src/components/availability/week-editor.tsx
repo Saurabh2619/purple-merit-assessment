@@ -38,7 +38,7 @@ function Box({
       className={`flex shrink-0 items-center justify-center rounded-[4px] border-[1.5px] ${
         checked
           ? muted
-            ? "border-[#d9d8de] bg-white text-[#c9c8ce]"
+            ? "border-[#d9d8de] bg-[#f5f5f3] text-[#c9c8ce]"
             : "border-ink bg-ink text-white"
           : "border-[#d9d8de] bg-white"
       }`}
@@ -82,7 +82,7 @@ function TimeSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={onOpen}
-        className={`flex h-[34px] w-[91px] items-center justify-between rounded-lg bg-white px-2.5 text-sm font-medium text-ink ${
+        className={`flex h-[34px] w-[91px] items-center justify-between rounded-lg bg-white px-2.5 text-[13px] font-medium text-ink ${
           open ? "border-[1.5px] border-ink" : "border border-border-default"
         }`}
       >
@@ -90,7 +90,7 @@ function TimeSelect({
         <CaretDownIcon size={11} className="text-text-tertiary" />
       </button>
       {open ? (
-        <div className="absolute top-[49px] left-0 z-20 w-[188px] rounded-[10px] border border-border-default bg-white p-1.5 shadow-[0_8px_24px_rgb(0_0_0/0.12)]">
+        <div className="absolute top-[78px] left-0 z-20 w-[188px] rounded-[10px] border border-border-default bg-white p-1.5 shadow-[0_8px_24px_rgb(0_0_0/0.12)]">
           <ul
             ref={list}
             role="listbox"
@@ -112,7 +112,7 @@ function TimeSelect({
                       used
                         ? "text-[#c9c8ce]"
                         : picked
-                          ? "bg-[#f0f0f2] text-ink"
+                          ? "bg-[#f0f0f2] font-semibold text-ink"
                           : "text-ink hover:bg-[#f5f6f9]"
                     }`}
                   >
@@ -127,7 +127,7 @@ function TimeSelect({
               );
             })}
           </ul>
-          <p className="mt-1 border-t border-border-default px-1 pt-1.5 text-[11px] leading-[14px] text-[#8a8a94]">
+          <p className="mt-px border-t border-border-default pt-1 text-[11px] leading-[14px] text-[#8a8a94]">
             Times already in your hours are greyed out.
           </p>
         </div>
@@ -153,7 +153,7 @@ function AddRow({
 
   return (
     <div
-      className="flex w-fit items-center gap-1.5 rounded-[10px] bg-[#f5f6f9] p-[3px] pr-1.5"
+      className="flex w-fit items-center gap-1.5 rounded-[10px] bg-[#f5f6f9] px-1.5 py-1"
       onKeyDown={(event) => {
         if (event.key === "Escape") onCancel();
       }}
@@ -170,7 +170,7 @@ function AddRow({
           setMenu(null);
         }}
       />
-      <span className="px-0.5 text-text-tertiary">–</span>
+      <span className="text-text-tertiary">–</span>
       <TimeSelect
         label="End time"
         value={end}
@@ -187,7 +187,7 @@ function AddRow({
         aria-label="Add these hours"
         disabled={bad}
         onClick={() => onSave([start, end])}
-        className="ml-1 flex size-7 items-center justify-center rounded-md bg-ink text-white disabled:bg-disabled disabled:text-disabled-text"
+        className="flex size-7 items-center justify-center rounded-md bg-ink text-white disabled:bg-disabled disabled:text-disabled-text"
       >
         <CheckIcon size={13} weight="bold" />
       </button>
@@ -243,29 +243,29 @@ function CopyPopover({
       aria-label={`Copy ${source.name}’s hours`}
       tabIndex={-1}
       onKeyDown={(event) => event.key === "Escape" && onCancel()}
-      className="absolute top-[86px] right-0 z-20 w-[278px] rounded-xl border border-border-default bg-white px-4 pt-[15px] pb-4 shadow-[0_8px_28px_rgb(0_0_0/0.14)] outline-none"
+      className="absolute top-[84px] right-0 z-20 w-[278px] rounded-xl border border-border-default bg-white px-4 pt-4 pb-4 shadow-[0_8px_28px_rgb(0_0_0/0.14)] outline-none"
     >
       <p className="text-sm leading-[18px] font-semibold text-ink">
         Copy {source.name}’s hours to
       </p>
-      <p className="mt-[7px] text-xs leading-4 text-text-tertiary">
+      <p className="mt-[9px] text-xs leading-4 text-text-tertiary">
         {source.on ? hoursLabel(source.slots) : "Unavailable"}
       </p>
       {same.length >= 2 ? (
-        <p className="mt-3 rounded-lg bg-[#f5f6f9] px-2.5 py-2 text-xs leading-4 text-text-primary">
+        <p className="mt-2.5 mb-0.5 rounded-lg bg-[#f5f6f9] px-2.5 py-2 text-xs leading-4 text-text-primary">
           {listDays(same.map(({ day }) => day.short))} already have these hours —
           nothing to copy there.
         </p>
       ) : null}
-      <ul className="mt-[13px] flex flex-col gap-[14px]">
+      <ul className="mt-[13px] flex flex-col gap-[18px]">
         {others.map(({ day, at }) => {
           const done = sameHours(day, source);
           const on = picked.includes(at);
           return (
             <li key={day.name}>
               <label
-                className={`flex items-center gap-2.5 text-[13px] leading-4 ${
-                  done ? "text-[#a6a6ad]" : "cursor-pointer text-ink"
+                className={`flex items-center gap-2.5 text-[13px] leading-[18px] font-medium ${
+                  done ? "text-[#8a8a94]" : "cursor-pointer text-text-primary"
                 }`}
               >
                 <input
@@ -280,16 +280,16 @@ function CopyPopover({
                 <Box checked={done || on} muted={done} size={18} />
                 <span className="flex-1">{day.name}</span>
                 {done ? (
-                  <span className="text-[11px] text-[#8a8a94]">Same hours</span>
+                  <span className="text-[11px] font-normal text-[#8a8a94]">Same hours</span>
                 ) : !day.on ? (
-                  <span className="text-[11px] text-[#8a8a94]">Turns it on</span>
+                  <span className="text-[11px] font-normal text-[#8a8a94]">Turns it on</span>
                 ) : null}
               </label>
             </li>
           );
         })}
       </ul>
-      <p className="mt-[15px] text-[11px] leading-[14px] text-[#8a8a94]">
+      <p className="mt-3.5 text-[11px] leading-[14px] text-[#8a8a94]">
         Replaces the hours on the days you pick.
       </p>
       <div className="mt-[11px] flex justify-end gap-2">
@@ -332,21 +332,23 @@ export function WeekEditor({
     onChange(week.map((item, at) => (at === index ? day : item)));
 
   return (
-    <section className="rounded-2xl border border-border-default bg-white px-4 pt-[25px] pb-6 sm:px-[25px]">
+    <section className="rounded-2xl border border-border-default bg-white px-4 pt-[25px] pb-6 sm:px-6">
       <h2 className="text-base leading-5 font-semibold text-ink">Weekly hours</h2>
-      <p className="mt-[7px] text-[13px] leading-[18px] text-text-secondary">
+      <p className="mt-[5px] text-[13px] leading-[18px] text-text-secondary">
         Set when you’re free. Fans and brands book from these hours — you
         approve every request. Brand calls follow your AI agent’s hours while
         it’s on.
       </p>
 
-      <ul className="mt-[18px]">
+      <ul className="mt-[17px]">
         {week.map((day, index) => (
           <li
             key={day.name}
             className="relative flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border-default pt-3 pb-[11px] last:border-b-0 sm:flex-nowrap sm:gap-0"
           >
-            <label className="flex h-[34px] shrink-0 cursor-pointer items-center gap-[15px] sm:w-[151px]">
+            <label className={`flex shrink-0 cursor-pointer items-center gap-[15px] sm:w-[151px] ${
+                day.on ? "h-[34px]" : "h-[22px]"
+              }`}>
               <input
                 type="checkbox"
                 className="peer sr-only"
@@ -377,7 +379,7 @@ export function WeekEditor({
                   {day.slots.map((slot) => (
                     <span
                       key={slot.join("-")}
-                      className="group flex h-[34px] items-center rounded-lg border border-border-default bg-white pr-3 pl-3 text-sm font-medium text-ink"
+                      className="group flex h-[34px] items-center rounded-lg border border-border-default bg-white px-3 text-[13px] font-medium text-ink"
                     >
                       {slotLabel(slot)}
                       <button
@@ -406,12 +408,12 @@ export function WeekEditor({
                       }}
                       className="flex size-[30px] items-center justify-center rounded-lg border border-border-default bg-white text-ink hover:bg-surface-subtle"
                     >
-                      <PlusIcon size={13} weight="bold" />
+                      <PlusIcon size={10} weight="bold" />
                     </button>
                   )}
                 </div>
               ) : (
-                <p className="flex h-[34px] items-center text-sm text-[#a6a6ad]">
+                <p className="flex h-[22px] items-center text-[13px] text-[#a6a6ad]">
                   Unavailable
                 </p>
               )}
@@ -427,7 +429,7 @@ export function WeekEditor({
               ) : null}
             </div>
 
-            <div className="ml-auto flex h-[34px] shrink-0 items-center sm:ml-0">
+            <div className="ml-auto flex h-[22px] shrink-0 items-center sm:ml-0">
               <button
                 type="button"
                 aria-expanded={copying === index}
@@ -466,7 +468,7 @@ export function WeekEditor({
         ))}
       </ul>
 
-      <p className="mt-2.5 flex gap-2.5 rounded-[10px] bg-[#f5f6f9] px-5 py-3 text-xs leading-[18px] text-text-primary">
+      <p className="mt-[18px] flex gap-[9px] rounded-[10px] bg-[#f5f6f9] px-4 py-3 text-xs leading-[18px] text-text-primary">
         <ShieldIcon size={13} className="mt-0.5 shrink-0 text-text-secondary" aria-hidden />
         Changes to your hours only apply to new bookings — calls already booked
         won’t change. Every request needs your approval, and unanswered requests

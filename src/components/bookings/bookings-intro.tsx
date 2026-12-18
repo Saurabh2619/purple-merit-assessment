@@ -6,7 +6,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 
-const RINGS = [80, 145, 205, 270];
+const RINGS = [88, 148, 210];
 
 function HeroArt() {
   return (
@@ -17,11 +17,11 @@ function HeroArt() {
       {RINGS.map((radius) => (
         <span
           key={radius}
-          style={{ width: radius * 2, height: radius * 2, left: 250 - radius, top: 202 - radius }}
+          style={{ width: radius * 2, height: radius * 2, left: 255 - radius, top: 202 - radius }}
           className="absolute rounded-full border border-white/[0.09]"
         />
       ))}
-      <div className="absolute top-[124px] left-[60px] w-[262px] rotate-[4deg] rounded-[14px] bg-white px-[17px] pt-[18px] pb-[17px] shadow-[0_10px_30px_rgb(0_0_0/0.35)]">
+      <div className="absolute top-[128px] left-[62px] w-[260px] rotate-[3deg] rounded-[14px] bg-white px-4 py-4 shadow-[0_10px_30px_rgb(0_0_0/0.35)]">
         <div className="flex items-center gap-2.5">
           <span className="flex size-6 items-center justify-center rounded-full bg-[#f5f6f9] text-[9px] font-medium text-text-primary">
             P
@@ -30,22 +30,22 @@ function HeroArt() {
             <span className="text-[13px] leading-4 font-semibold text-ink">
               Priya Sharma
             </span>
-            <span className="text-[10px] leading-[14px] text-text-tertiary">
+            <span className="text-[11px] leading-[14px] whitespace-nowrap text-text-tertiary">
               Video · 30 min · Thu 4:00 PM
             </span>
           </span>
           <span className="text-sm font-semibold text-ink">₹1,500</span>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-1.5">
-          <span className="flex h-[37px] items-center justify-center rounded-lg border border-border-default text-[13px] font-semibold text-ink">
+        <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+          <span className="flex h-9 items-center justify-center rounded-lg border border-border-default text-[13px] font-semibold text-ink">
             Decline
           </span>
-          <span className="flex h-[37px] items-center justify-center rounded-lg bg-ink text-[13px] font-semibold text-white">
+          <span className="flex h-9 items-center justify-center rounded-lg bg-ink text-[13px] font-semibold text-white">
             Accept
           </span>
         </div>
       </div>
-      <span className="absolute top-[260px] left-[173px] flex h-[25px] items-center gap-1.5 rounded-full bg-white px-[11px] text-[10px] font-medium text-ink">
+      <span className="absolute top-[261px] left-[174px] flex h-[26px] items-center gap-1.5 rounded-full bg-white px-[11px] text-[11px] font-medium text-ink">
         <HandshakeIcon size={11} />
         Nike wants a collab call
       </span>
@@ -72,10 +72,10 @@ export function BookingsIntro() {
   return (
     <DashboardShell active="Bookings">
       <div className="flex flex-col px-4 pt-6 pb-12 sm:px-6 lg:pt-[43px] lg:pr-10 lg:pl-[46px]">
-        <h1 className="text-2xl leading-[31px] font-semibold text-ink">
+        <h1 className="text-[28px] leading-[31px] font-semibold text-ink">
           Bookings
         </h1>
-        <p className="mt-[3px] text-sm leading-[18px] text-text-secondary">
+        <p className="mt-1.5 text-sm leading-[18px] text-text-secondary">
           Get booked for 1:1 calls by fans and brands.
         </p>
 
@@ -84,7 +84,7 @@ export function BookingsIntro() {
           <p className="relative text-xs leading-4 font-semibold tracking-[2px] text-[#b5b5bd] uppercase">
             Bookings · 1:1 calls
           </p>
-          <h2 className="relative mt-[17px] text-[28px] leading-9 font-semibold sm:text-4xl sm:leading-[46px]">
+          <h2 className="relative mt-[17px] text-[28px] leading-9 font-semibold sm:text-[38px] sm:leading-[46px]">
             Get paid for your time,
             <br />
             and let brands come to you
@@ -96,7 +96,7 @@ export function BookingsIntro() {
           </p>
           <Link
             href="/bookings/availability"
-            className="relative mt-[18px] flex h-[47px] w-fit items-center gap-2.5 rounded-[10px] bg-white px-[22px] text-base font-semibold text-ink transition-colors hover:bg-[#ececef]"
+            className="relative mt-[18px] flex h-[47px] w-fit items-center gap-2.5 rounded-[10px] bg-white px-[22px] text-[15px] font-semibold text-ink transition-colors hover:bg-[#ececef]"
           >
             Set up bookings
             <ArrowUpRightIcon size={14} aria-hidden />
@@ -106,9 +106,9 @@ export function BookingsIntro() {
           </p>
         </section>
 
-        <section className="mt-[25px] rounded-2xl border border-border-default lg:max-w-[1093px]">
+        <section className="mt-[22px] rounded-2xl border border-border-default lg:max-w-[1093px]">
           <div className="flex h-[53px] items-center justify-between gap-4 border-b border-border-default px-7">
-            <p className="text-xs leading-4 font-semibold tracking-[2px] text-text-secondary">
+            <p className="text-xs leading-4 font-semibold tracking-[1.6px] text-text-secondary">
               GET STARTED · 2 STEPS + 2 s OPTIONAL
             </p>
             <p className="flex shrink-0 items-center gap-2.5 text-xs leading-4 text-text-secondary">
@@ -128,7 +128,7 @@ export function BookingsIntro() {
                 <span className="flex size-[30px] items-center justify-center rounded-lg bg-[#f5f6f9] text-xs font-semibold text-ink">
                   {step.number}
                 </span>
-                <h3 className="mt-[9px] flex items-center gap-2.5 text-lg leading-6 font-semibold text-ink">
+                <h3 className="mt-[9px] flex items-center gap-2.5 text-[17px] leading-6 font-semibold text-ink">
                   {step.title}
                   {step.optional ? (
                     <span className="flex h-5 items-center rounded-full bg-[#f5f6f9] px-2.5 text-[11px] leading-[14px] font-medium text-text-secondary">

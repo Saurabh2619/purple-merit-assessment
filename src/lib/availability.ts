@@ -39,7 +39,7 @@ export function slotLabel([start, end]: Slot) {
 }
 
 export const hoursLabel = (slots: Slot[]) =>
-  slots.map((slot) => `${clock(slot[0])} – ${clock(slot[1])}`).join(", ");
+  slots.map(slotLabel).join(", ");
 
 /** Every half hour from 6:00 AM to 11:30 PM. */
 export const TIMES = Array.from({ length: 36 }, (_, index) => h(6) + index * 30);

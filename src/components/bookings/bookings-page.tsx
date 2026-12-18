@@ -3,14 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CalendarIcon, CaretRightIcon } from "@phosphor-icons/react";
+import { CalendarIcon, CaretRightIcon, HandshakeIcon } from "@phosphor-icons/react";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import {
   AgentCard,
+  BookingLinkCard,
   NextCallCard,
   RequestCard,
   SectionHead,
   StatCards,
+  SummaryCards,
   Toast,
   UpcomingRow,
   type CallPhase,
@@ -27,9 +29,41 @@ import {
 } from "@/lib/bookings";
 
 /**
- * Review views (?view=): panel, decline, declined, join, live.
+ * Review views (?view=): simple, panel, decline, declined, join, live.
  * Each opens a designed state directly; the page also reaches them by use.
+ * The design draws slightly different page content in each state, so a view
+ * also picks which of those parts are shown.
  */
+type Layout = {
+  stats: boolean;
+  tabs: boolean;
+  conflict: boolean;
+  messages: boolean;
+  summary: boolean;
+  cancelAll: boolean;
+  /** A little less space under the page title. */
+  tight: boolean;
+};
+
+const DEFAULT_LAYOUT: Layout = {
+  stats: true,
+  tabs: false,
+  conflict: true,
+  messages: false,
+  summary: false,
+  cancelAll: true,
+  tight: false,
+};
+
+const VIEW_LAYOUTS: Record<string, Partial<Layout>> = {
+  simple: { stats: false },
+  panel: { stats: false, tabs: true, messages: true, cancelAll: false, tight: true },
+  decline: { stats: false, tabs: true, messages: true, cancelAll: false },
+  declined: { messages: true, summary: true, cancelAll: false, tight: true },
+  join: { conflict: false, cancelAll: false },
+  live: { conflict: false, cancelAll: false },
+};
+
 type Overlay =
   | { kind: "none" }
   | { kind: "panel"; id: string }
@@ -60,6 +94,8 @@ function initialState(view: string | null) {
 export function BookingsPage() {
   const view = useSearchParams().get("view");
   const start = initialState(view);
+  const layout = { ...DEFAULT_LAYOUT, ...VIEW_LAYOUTS[view ?? ""] };
+  const [tab, setTab] = useState<"Brands" | "Fans">("Fans");
   const [requests, setRequests] = useState<CallRequest[]>(start.requests);
   const [upcoming, setUpcoming] = useState<UpcomingCall[]>(UPCOMING);
   const [overlay, setOverlay] = useState<Overlay>(start.overlay);
@@ -147,10 +183,16 @@ export function BookingsPage() {
     });
   }
 
+  function copyLink(text: string) {
+    navigator.clipboard?.writeText("https://creator.link/aisha").catch(() => {});
+    flash({ text });
+  }
+
   function join() {
     flash({ text: "Opening the call lobby…" });
   }
 
+  const listed = layout.tabs && tab === "Brands" ? [] : requests;
   const panelRequest = overlay.kind === "panel" ? find(overlay.id) : undefined;
   const declineRequest =
     overlay.kind === "decline" ? find(overlay.id) : undefined;
@@ -208,7 +250,11 @@ export function BookingsPage() {
         </>
       }
     >
-      <div className="flex flex-col gap-8 px-4 pt-6 pb-12 sm:px-6 lg:px-10 lg:pt-8">
+      <div
+        className={`flex flex-col px-4 pt-6 pb-12 sm:px-6 lg:px-10 lg:pt-8 ${
+          layout.tight ? "gap-6" : "gap-8"
+        }`}
+      >
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1.5">
             <h1 className="text-2xl leading-[31px] font-semibold text-ink">
@@ -219,20 +265,57 @@ export function BookingsPage() {
               calls.
             </p>
           </div>
-          <Link
-            href="/bookings/availability?mode=manage"
-            className="flex h-[42px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-border-default bg-white px-[18px] text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle"
-          >
-            <CalendarIcon size={16} aria-hidden />
-            Manage availability &amp; Pricing
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/bookings/availability?mode=manage"
+              className="flex h-[42px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-border-default bg-white px-[18px] text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle"
+            >
+              <CalendarIcon size={16} aria-hidden />
+              Manage availability &amp; Pricing
+            </Link>
+            {layout.tabs ? (
+              <button
+                type="button"
+                onClick={() =>
+                  copyLink("Booking link copied · Send it to the brand")
+                }
+                className="flex h-[42px] items-center gap-2 rounded-[10px] bg-ink px-[18px] text-sm font-semibold text-white transition-colors hover:bg-ink-hover"
+              >
+                <HandshakeIcon size={16} aria-hidden />
+                Schedule a brand call
+              </button>
+            ) : null}
+          </div>
         </header>
 
-        <StatCards />
+        {layout.stats ? <StatCards /> : null}
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <div className="flex min-w-0 flex-1 flex-col lg:max-w-[736px]">
-            <div className="flex h-[18px] justify-end">
+            <div
+              className={`flex items-center ${
+                layout.tabs ? "h-[43px] justify-between" : "h-[18px] justify-end"
+              }`}
+            >
+              {layout.tabs ? (
+                <div className="flex h-[43px] gap-1 rounded-xl border border-border-default bg-white p-1">
+                  {(["Brands", "Fans"] as const).map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={tab === item}
+                      onClick={() => setTab(item)}
+                      className={`rounded-lg px-[18px] text-sm leading-[18px] ${
+                        tab === item
+                          ? "bg-ink font-semibold text-white"
+                          : "font-medium text-text-secondary hover:text-ink"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <a
                 href="#"
                 className="flex items-center gap-1 text-sm leading-[18px] font-medium text-text-primary hover:text-ink"
@@ -241,20 +324,25 @@ export function BookingsPage() {
               </a>
             </div>
 
-            <section className="mt-6 flex flex-col">
+            <section
+              className={`flex flex-col ${!layout.stats || layout.summary ? "mt-5" : "mt-6"}`}
+            >
               <SectionHead
                 title="Needs your response"
-                count={requests.length}
+                count={listed.length}
                 aside="Unanswered requests expire after 48h, or 2h before the call"
               />
               <div className="mt-3 flex flex-col gap-[13px]">
-                {requests.length ? (
-                  requests.map((request) => (
+                {listed.length ? (
+                  listed.map((request) => (
                     <RequestCard
                       key={request.id}
                       request={request}
+                      showConflict={layout.conflict}
+                      showMessage={layout.messages}
+                      acceptCheck={layout.messages}
                       highlighted={
-                        (overlay.kind === "panel" || overlay.kind === "decline") &&
+                        overlay.kind === "panel" &&
                         overlay.id === request.id
                       }
                       onDetails={() =>
@@ -278,9 +366,13 @@ export function BookingsPage() {
               </div>
             </section>
 
-            <section className="mt-5 flex flex-col">
+            <section
+              className={`flex flex-col ${
+                !layout.stats || layout.summary ? "mt-5" : "mt-6"
+              }`}
+            >
               <SectionHead title="Upcoming" count={upcoming.length} />
-              <ul className="mt-[17px] flex flex-col overflow-hidden rounded-xl border border-border-default bg-white">
+              <ul className="mt-3 flex flex-col overflow-hidden rounded-xl border border-border-default bg-white">
                 {upcoming.length ? (
                   upcoming.map((call) => (
                     <UpcomingRow
@@ -297,11 +389,11 @@ export function BookingsPage() {
                   </li>
                 )}
               </ul>
-              {upcoming.length ? (
+              {layout.cancelAll && upcoming.length ? (
                 <button
                   type="button"
                   onClick={() => setOverlay({ kind: "cancel" })}
-                  className="mx-auto mt-[47px] h-[46px] rounded-[10px] bg-[#e5484d] px-[21px] text-sm font-medium text-white transition-colors hover:bg-[#d93d42]"
+                  className="mx-auto mt-[45px] h-[47px] rounded-[10px] bg-[#e5484d] px-[21px] text-[13px] font-medium text-white transition-colors hover:bg-[#d93d42]"
                 >
                   Cancel all upcoming calls
                 </button>
@@ -309,13 +401,19 @@ export function BookingsPage() {
             </section>
           </div>
 
-          <aside className="flex flex-col gap-[21px] lg:w-[340px] lg:shrink-0">
+          <aside className="flex flex-col gap-4 lg:w-[340px] lg:shrink-0">
+            {layout.summary ? <SummaryCards /> : null}
             <NextCallCard
               phase={phase}
               call={upcoming.find((call) => call.today)}
               onJoin={join}
             />
             <AgentCard />
+            {layout.tabs ? (
+              <BookingLinkCard
+                onCopy={() => copyLink("Booking link copied")}
+              />
+            ) : null}
           </aside>
         </div>
       </div>

@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import {
+  ArrowUpRightIcon,
+  BellIcon,
   BroadcastIcon,
   CalendarIcon,
   CaretRightIcon,
   CheckIcon,
   ClockIcon,
   DotsThreeIcon,
+  LinkSimpleIcon,
   PhoneIcon,
   SparkleIcon,
   TrendUpIcon,
   VideoCameraIcon,
+  WalletIcon,
 } from "@phosphor-icons/react";
 import {
   rupees,
@@ -65,7 +70,7 @@ export function SectionHead({
         {count}
       </span>
       {aside ? (
-        <p className="ml-auto hidden text-[11px] leading-[14px] text-[#8a8a94] sm:block">
+        <p className="ml-auto hidden text-xs leading-[14px] text-[#8a8a94] sm:block">
           {aside}
         </p>
       ) : null}
@@ -86,9 +91,9 @@ export function StatCards() {
         {stats.map((label) => (
           <li
             key={label}
-            className="flex h-[134px] min-w-0 flex-col gap-5 rounded-[7px] border border-[#ededed] bg-white px-2.5 pt-2.5 pb-6"
+            className="flex h-[134px] min-w-0 flex-col gap-[21px] rounded-[7px] border border-[#ededed] bg-white px-2.5 pt-2.5 pb-6"
           >
-            <div className="flex h-16 items-start gap-[5px] rounded-[4px] bg-[#f5f5f5] p-1.5">
+            <div className="flex h-16 shrink-0 items-start gap-[5px] rounded-[4px] bg-[#f5f5f5] p-1.5">
               <span className="mt-0.5 flex rounded-[4px] bg-[#e5deeb] p-0.5 text-[#7b5ea7]">
                 <BroadcastIcon size={15} />
               </span>
@@ -170,16 +175,23 @@ export function RequestCard({
   onDecline,
   onAccept,
   highlighted = false,
+  showConflict = true,
+  showMessage = false,
+  acceptCheck = false,
 }: {
   request: CallRequest;
   onDetails: () => void;
   onDecline: () => void;
   onAccept: () => void;
   highlighted?: boolean;
+  showConflict?: boolean;
+  showMessage?: boolean;
+  acceptCheck?: boolean;
 }) {
+  const conflict = request.conflict && showConflict;
   return (
     <article
-      className={`flex flex-col rounded-xl bg-white px-5 pt-[18px] pb-[17px] ${
+      className={`flex flex-col rounded-xl bg-white px-5 pt-5 pb-5 ${
         highlighted
           ? "border-2 border-ink"
           : "border border-border-default"
@@ -188,7 +200,7 @@ export function RequestCard({
       <div className="flex items-start gap-3">
         <div className="flex min-w-0 flex-1 gap-2">
           <Letter name={request.name} className="text-[11px]" />
-          <div className="flex min-w-0 flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1.5">
             <p className="flex flex-wrap items-center gap-x-[18px] gap-y-1">
               <span className="text-[15px] leading-5 font-semibold text-ink">
                 {request.name}
@@ -211,21 +223,27 @@ export function RequestCard({
         </div>
       </div>
 
-      <p className="mt-[21px] flex items-center gap-2 text-[13px] leading-4 font-medium text-text-primary">
+      <p className="mt-[15px] flex items-center gap-2 text-[13px] leading-4 font-medium text-text-primary">
         <CalendarIcon size={13} className="text-text-tertiary" aria-hidden />
         {request.day} · {request.time}
       </p>
 
-      {request.conflict ? (
+      {conflict ? (
         <p className="mt-2.5 flex w-fit items-center gap-2 rounded-md bg-[#f5f6f9] px-2.5 py-1 text-[11px] leading-[14px] text-text-primary">
           <ClockIcon size={11} aria-hidden />
           1 other request for this time · the first one you accept gets the slot
         </p>
       ) : null}
 
+      {showMessage ? (
+        <p className="mt-2.5 truncate text-[13px] leading-4 text-text-secondary">
+          “{request.message}”
+        </p>
+      ) : null}
+
       <div
         className={`flex items-center justify-between gap-3 ${
-          request.conflict ? "mt-3.5" : "mt-[15px]"
+          showMessage ? "mt-4" : conflict ? "mt-3.5" : "mt-[15px]"
         }`}
       >
         <button
@@ -235,9 +253,12 @@ export function RequestCard({
         >
           View details <CaretRightIcon size={11} aria-hidden />
         </button>
-        <div className="flex gap-2">
-          <OutlineButton onClick={onDecline}>Decline</OutlineButton>
-          <InkButton onClick={onAccept}>Accept</InkButton>
+        <div className="flex gap-2.5">
+          <OutlineButton onClick={onDecline} className="w-[78px]">Decline</OutlineButton>
+          <InkButton onClick={onAccept}>
+            {acceptCheck ? <CheckIcon size={14} aria-hidden /> : null}
+            Accept
+          </InkButton>
         </div>
       </div>
     </article>
@@ -324,7 +345,7 @@ export function UpcomingRow({
         }`}
       >
         <span
-          className={`text-[9px] leading-[11px] font-medium tracking-[0.3px] uppercase ${
+          className={`mb-px text-[9px] leading-[11px] font-medium tracking-[0.3px] uppercase ${
             call.today ? "text-[#d4d4d8]" : "text-text-tertiary"
           }`}
         >
@@ -335,7 +356,7 @@ export function UpcomingRow({
 
       <div className="flex min-w-0 flex-1 gap-2">
         <Letter name={call.name} className="text-[11px]" />
-        <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <p className="text-sm leading-[18px] font-semibold text-ink">
             {call.name}
           </p>
@@ -384,7 +405,7 @@ export function UpcomingRow({
             </span>
           )
         ) : (
-          <OutlineButton className="!h-[35px] w-[74px]">Details</OutlineButton>
+          <OutlineButton className="!h-[35px] w-[74px] max-sm:hidden">Details</OutlineButton>
         )}
         <RowMenu call={call} onCancel={onCancel} />
       </div>
@@ -419,12 +440,12 @@ export function NextCallCard({
   }[phase];
 
   return (
-    <section className="flex flex-col rounded-[14px] bg-ink px-5 pt-[18px] pb-[17px] text-white">
+    <section className="flex flex-col rounded-[14px] bg-ink px-5 pt-5 pb-5 text-white">
       <div className="flex items-center justify-between">
         <span className="flex h-[21px] items-center rounded-full bg-[#2b2a33] px-2.5 text-[11px] leading-[14px] text-[#c9c9d0]">
           {top[0]}
         </span>
-        <span className="text-xs leading-4 font-medium text-[#e5e5e8]">
+        <span className="text-xs leading-4 text-[#e5e5e8]">
           {top[1]}
         </span>
       </div>
@@ -432,7 +453,7 @@ export function NextCallCard({
         <span className="flex size-10 items-center justify-center rounded-full bg-[#2b2a33] text-base font-medium">
           {call.name[0]}
         </span>
-        <div className="flex flex-col gap-[5px]">
+        <div className="flex flex-col gap-[3px]">
           <p className="text-[15px] leading-5 font-semibold">{call.name}</p>
           <p className="text-xs leading-4 text-[#a6a6ad]">
             Today · 4:00 PM · {call.kind} · {call.minutes} min
@@ -443,7 +464,7 @@ export function NextCallCard({
         <button
           type="button"
           disabled
-          className="mt-[13px] flex h-[33px] items-center justify-center rounded-lg bg-[#2b2a33] text-sm font-medium text-[#d4d4d8]"
+          className="mt-[15px] flex h-[33px] items-center justify-center rounded-lg bg-[#2b2a33] text-[13px] font-medium text-[#d4d4d8]"
         >
           Opens at 3:50 PM
         </button>
@@ -451,7 +472,7 @@ export function NextCallCard({
         <button
           type="button"
           onClick={onJoin}
-          className={`mt-[13px] flex h-[33px] items-center justify-center rounded-lg text-[13px] font-semibold transition-colors ${
+          className={`mt-[15px] flex h-[33px] items-center justify-center rounded-lg text-[13px] font-semibold transition-colors ${
             phase === "join"
               ? "bg-white text-ink hover:bg-[#ececef]"
               : "bg-[#e5484d] text-white hover:bg-[#d93d42]"
@@ -460,7 +481,7 @@ export function NextCallCard({
           {phase === "join" ? "Join call" : "Join now"}
         </button>
       )}
-      <p className="mt-[15px] text-[11px] leading-[14px] text-[#8a8a94]">
+      <p className="mt-[13px] text-[11px] leading-[14px] text-[#8a8a94]">
         {
           {
             waiting: "You can join 10 minutes before the call.",
@@ -477,7 +498,7 @@ export function AgentCard() {
   return (
     <a
       href="#"
-      className="flex h-[58px] items-center gap-3 rounded-xl border border-border-default bg-white pr-[19px] pl-[17px] transition-colors hover:bg-surface-subtle"
+      className="flex h-[60px] items-center gap-3 rounded-xl border border-border-default bg-white pr-[19px] pl-[17px] transition-colors hover:bg-surface-subtle"
     >
       <SparkleIcon size={16} className="shrink-0 text-ink" aria-hidden />
       <span className="flex-1 text-[13px] leading-[17px] font-medium text-ink">
@@ -487,6 +508,91 @@ export function AgentCard() {
         View all <CaretRightIcon size={11} aria-hidden />
       </span>
     </a>
+  );
+}
+
+function MiniStat({
+  icon,
+  label,
+  value,
+  note,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  note: string;
+}) {
+  return (
+    <div className="flex h-[139px] min-w-0 flex-1 flex-col rounded-[14px] border border-border-default bg-white px-3 pt-[11px]">
+      <div className="flex items-center gap-2.5 text-text-primary">
+        {icon}
+        <span className="text-[13px] leading-[17px]">{label}</span>
+      </div>
+      <p className="mt-2 text-2xl leading-[31px] font-semibold text-ink">
+        {value}
+      </p>
+      <p className="mt-[7px] text-xs leading-4 text-[#8a8a94]">{note}</p>
+    </div>
+  );
+}
+
+/** The three small summary cards above the next call. */
+export function SummaryCards() {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex gap-4">
+        <MiniStat
+          icon={<BellIcon size={14} className="shrink-0" aria-hidden />}
+          label="Needs your response"
+          value="03"
+          note="2 from fans · 2 from brands"
+        />
+        <MiniStat
+          icon={<CalendarIcon size={14} className="shrink-0" aria-hidden />}
+          label="Upcoming this week"
+          value="05"
+          note="Next: Today, 4:00 PM"
+        />
+      </div>
+      <div className="flex h-[122px] flex-col rounded-[14px] border border-border-default bg-white px-5 pt-5">
+        <p className="flex items-center gap-2 text-[13px] leading-[17px] text-text-primary">
+          <WalletIcon size={16} aria-hidden />
+          Earned from calls · Oct
+        </p>
+        <p className="mt-2 text-2xl leading-[31px] font-semibold text-ink">
+          ₹24,300
+        </p>
+        <p className="mt-2 text-xs leading-4 text-[#8a8a94]">+18% vs September</p>
+      </div>
+    </div>
+  );
+}
+
+export function BookingLinkCard({ onCopy }: { onCopy: () => void }) {
+  return (
+    <section className="flex flex-col rounded-[14px] border border-border-default bg-white px-5 pt-[21px] pb-5">
+      <h2 className="text-sm leading-[18px] font-semibold text-ink">
+        Your booking link
+      </h2>
+      <p className="mt-[13px] pr-2 text-xs leading-[17px] text-text-secondary">
+        One link for everyone — bio, stories, emails, media kit. Fans and brands
+        book from the same hours and tell us who they are when booking.
+      </p>
+      <div className="mt-3 flex h-[46px] items-center gap-2 rounded-[10px] bg-[#f5f6f9] pr-1.5 pl-3">
+        <LinkSimpleIcon size={14} className="text-text-secondary" aria-hidden />
+        <span className="flex-1 text-[13px] text-text-primary">
+          creator.link/aisha
+        </span>
+        <OutlineButton onClick={onCopy}>Copy</OutlineButton>
+      </div>
+      <Link
+        href="/onboarding/website"
+        className="mt-3 flex w-fit items-center gap-1 text-xs leading-4 font-medium text-text-primary hover:text-ink"
+      >
+        <ArrowUpRightIcon size={11} aria-hidden />
+        Preview booking page
+      </Link>
+    </section>
   );
 }
 
@@ -502,7 +608,7 @@ export function Toast({
       role="status"
       className="fixed inset-x-0 bottom-[33px] z-30 flex justify-center px-4"
     >
-      <div className="flex h-10 items-center gap-3 rounded-[10px] bg-[#2ea44f] px-4 text-[13px] leading-4 font-medium text-white shadow-card">
+      <div className="flex h-10 items-center gap-3 rounded-[10px] bg-[#1a9e58] px-4 text-[13px] leading-4 font-medium text-white shadow-card">
         <CheckIcon size={13} weight="bold" aria-hidden />
         <span>{children}</span>
         {onUndo ? (

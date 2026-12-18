@@ -116,12 +116,12 @@ export function AwayDialog({
         <h2 id="away-title" className="text-xl leading-7 font-semibold text-ink">
           Add unavailable days
         </h2>
-        <p className="mt-px text-[13px] leading-4 text-text-secondary">
+        <p className="mt-[3px] text-[13px] leading-4 text-text-secondary">
           Pick the days you’re not available. No one can book you on these days.
         </p>
 
-        <div className="mt-[22px] rounded-[14px] border border-border-default px-2 pt-3.5 pb-3 sm:px-4">
-          <div className="flex items-center justify-between px-1">
+        <div className="mt-[19px] rounded-[14px] border border-border-default px-2 pt-3 pb-[17px] sm:px-4">
+          <div className="flex items-center justify-between sm:-mx-1.5">
             <button
               type="button"
               aria-label="Previous month"
@@ -130,7 +130,7 @@ export function AwayDialog({
             >
               <CaretLeftIcon size={12} />
             </button>
-            <p className="text-[15px] font-semibold text-ink" aria-live="polite">
+            <p className="text-sm font-semibold text-ink" aria-live="polite">
               {month.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
             </p>
             <button
@@ -142,9 +142,9 @@ export function AwayDialog({
               <CaretRightIcon size={12} />
             </button>
           </div>
-          <div className="mt-1.5 grid grid-cols-7 text-center">
+          <div className="mt-px grid grid-cols-7 text-center">
             {WEEKDAYS.map((day) => (
-              <span key={day} className="py-1 text-[11px] text-[#8a8a94]">
+              <span key={day} className="pt-1 pb-[7px] text-[11px] text-[#8a8a94]">
                 {day}
               </span>
             ))}
@@ -163,13 +163,17 @@ export function AwayDialog({
                       aria-pressed={inRange(date)}
                       aria-label={dayName(date)}
                       onClick={() => pick(date)}
-                      className={`h-[42px] text-[15px] font-medium ${
+                      className={`my-[3px] h-9 text-sm font-medium ${
                         off
-                          ? "text-[#c9c8ce]"
+                          ? taken(date)
+                            ? "text-[#a6a6ad]"
+                            : "text-[#c9c8ce]"
                           : edge
-                            ? "rounded-lg bg-ink text-white"
+                            ? `bg-ink font-semibold text-white ${
+                                from && sameDay(date, from) ? "rounded-l-lg" : ""
+                              } ${end && sameDay(date, end) ? "rounded-r-lg" : ""}`
                             : mid
-                              ? "bg-[#e9e8ec] text-ink"
+                              ? "bg-[#e2e0e6] font-semibold text-ink"
                               : "rounded-lg text-ink hover:bg-[#f5f6f9]"
                       }`}
                     >
@@ -183,13 +187,13 @@ export function AwayDialog({
             )}
           </div>
           {awayLabel ? (
-            <p className="mt-1.5 px-1 text-[11px] leading-[14px] text-[#8a8a94]">
+            <p className="mt-[3px] text-[11px] leading-[14px] text-[#8a8a94]">
               {awayLabel}
             </p>
           ) : null}
         </div>
 
-        <p className="mt-[19px] flex min-h-9 items-center gap-2.5 rounded-[10px] bg-[#f5f6f9] px-3.5 text-[13px] leading-4 font-semibold text-ink">
+        <p className="mt-[18px] flex min-h-9 items-center gap-2 rounded-[10px] bg-[#f5f6f9] px-3 text-[13px] leading-4 font-semibold text-ink">
           <CalendarIcon size={14} className="text-text-secondary" aria-hidden />
           {from && end
             ? days === 1
@@ -198,7 +202,7 @@ export function AwayDialog({
             : "Pick a day or a range"}
         </p>
 
-        <label htmlFor="away-note" className="mt-[19px] text-xs leading-4 font-medium text-ink">
+        <label htmlFor="away-note" className="mt-[18px] text-xs leading-4 font-semibold text-ink">
           Note for yourself (optional)
         </label>
         <input
@@ -206,11 +210,11 @@ export function AwayDialog({
           value={note}
           maxLength={60}
           onChange={(event) => setNote(event.target.value)}
-          className="mt-[7px] h-10 rounded-[10px] border border-border-default px-3 text-sm text-ink outline-none focus:border-ink"
+          className="mt-1.5 h-10 rounded-[10px] border border-border-default px-3 text-sm text-ink outline-none focus:border-ink"
         />
 
         {clashes.length ? (
-          <div className="mt-[19px] rounded-xl bg-[#fff4e5] px-4 pt-3.5 pb-4">
+          <div className="mt-5 rounded-xl bg-[#fff4e5] px-4 pt-3.5 pb-4">
             <p className="flex items-center gap-2 text-[13px] leading-4 font-semibold text-[#c7731a]">
               <WarningIcon size={14} aria-hidden />
               {clashes.length} booked {clashes.length === 1 ? "call falls" : "calls fall"} on
@@ -224,14 +228,14 @@ export function AwayDialog({
                 </li>
               ))}
             </ul>
-            <p className="mt-2.5 text-[13px] leading-[19px] text-[#d9822b]">
+            <p className="mt-2.5 text-[13px] leading-[19px] text-[#c7731a]">
               These calls stay booked. If you can’t make one, cancel it from
               Upcoming — they’ll get your booking link to pick another time.
             </p>
           </div>
         ) : null}
 
-        <div className="mt-[19px] flex justify-end gap-2.5">
+        <div className="mt-[17px] flex justify-end gap-2.5">
           <button
             type="button"
             onClick={onCancel}
