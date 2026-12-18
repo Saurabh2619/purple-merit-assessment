@@ -110,4 +110,6 @@ input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--color-text-primary);
   caret-color: var(--color-text-primary);
   box-shadow: 0 0 0 1000px #fff inset;
+  /* Stop the white fill before it covers the border around the field. */
+  clip-path: inset(3px 0);
 }
