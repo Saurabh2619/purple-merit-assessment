@@ -10,7 +10,7 @@ export function DashboardShell({
   children,
   overlay,
 }: {
-  active: "Home" | "Bookings";
+  active: string;
   children: ReactNode;
   overlay?: ReactNode;
 }) {

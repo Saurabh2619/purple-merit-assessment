@@ -4,6 +4,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ChangeEvent,
   type FormEvent,
 } from "react";
@@ -19,8 +20,10 @@ import {
 import {
   cleanUsername,
   isUsernameTaken,
+  readProfile,
   saveProfile,
   suggestUsernames,
+  type Profile,
 } from "@/lib/profile";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -31,6 +34,8 @@ const photoErrors = {
   type: "This file type isn't supported. Please use a PNG or JPG under 5MB.",
   required: "A profile photo is required",
 };
+
+const noop = () => () => {};
 
 type PhotoError = keyof typeof photoErrors;
 type Dialog = "crop" | "failed" | null;
@@ -65,18 +70,38 @@ function loadImage(src: string) {
 }
 
 export function ProfileFlow() {
-  const view = useSearchParams().get("view") ?? "empty";
-  return <ProfileForm key={view} initial={views[view] ?? views.empty} />;
+  const asked = useSearchParams().get("view");
+  const view = asked ?? "empty";
+  // Someone editing an existing profile starts from what they saved.
+  const savedKey = useSyncExternalStore(
+    noop,
+    () => (asked ? "" : JSON.stringify(readProfile())),
+    () => "",
+  );
+  const saved: Partial<Profile> = savedKey ? JSON.parse(savedKey) : {};
+  return (
+    <ProfileForm
+      key={`${view}-${saved.username ?? ""}`}
+      initial={views[view] ?? views.empty}
+      saved={saved}
+    />
+  );
 }
 
-function ProfileForm({ initial }: { initial: ViewState }) {
+function ProfileForm({
+  initial,
+  saved,
+}: {
+  initial: ViewState;
+  saved: Partial<Profile>;
+}) {
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
-  const [firstName, setFirstName] = useState(initial.filled ? "Aanya" : "");
-  const [lastName, setLastName] = useState(initial.filled ? "Kapoor" : "");
-  const [username, setUsername] = useState(initial.filled ? "aanya" : "");
+  const [firstName, setFirstName] = useState(initial.filled ? "Aanya" : (saved.firstName ?? ""));
+  const [lastName, setLastName] = useState(initial.filled ? "Kapoor" : (saved.lastName ?? ""));
+  const [username, setUsername] = useState(initial.filled ? "aanya" : (saved.username ?? ""));
   const [taken, setTaken] = useState(initial.taken ?? false);
-  const [photo, setPhoto] = useState(initial.photo ?? "");
+  const [photo, setPhoto] = useState(initial.photo ?? saved.photo ?? "");
   const [photoError, setPhotoError] = useState(initial.photoError ?? null);
   const [dialog, setDialog] = useState<Dialog>(initial.dialog ?? null);
   const [source, setSource] = useState<HTMLImageElement | null>(null);
@@ -133,7 +158,7 @@ function ProfileForm({ initial }: { initial: ViewState }) {
       username,
       photo,
     });
-    router.push("/onboarding/website");
+    router.push(saved.username ? "/bookings" : "/onboarding/website");
   }
 
   const pickFile = () => fileInput.current?.click();

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { VideoCameraIcon, XIcon } from "@phosphor-icons/react";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { KindIcon, Letter } from "@/components/bookings/parts";
+import { REQUESTS, UPCOMING, rupees } from "@/lib/bookings";
 import { readProfile } from "@/lib/profile";
 
 const noop = () => () => {};
@@ -43,6 +45,90 @@ function Skeleton() {
               <Bar key={index} width={width} />
             ))}
           </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const STATS = [
+  { label: "Earned in Oct", value: "₹24,300", href: "/wallet" },
+  { label: "Call requests", value: String(REQUESTS.length), href: "/bookings" },
+  { label: "Upcoming calls", value: String(UPCOMING.length), href: "/bookings" },
+  { label: "Page visits", value: "1,284", href: "/analytics" },
+];
+
+const LISTS = [
+  {
+    title: "Needs your response",
+    rows: REQUESTS.map((item) => ({ ...item, when: `${item.day} · ${item.time}` })),
+  },
+  {
+    title: "Upcoming calls",
+    rows: UPCOMING.map((item) => ({
+      ...item,
+      when: `${item.today ? "Today" : `${item.dayLabel}, Oct ${item.date}`} · ${item.time}`,
+    })),
+  },
+];
+
+function Summary() {
+  return (
+    <div className="mt-[33px] flex flex-col gap-[25px]">
+      <ul className="grid grid-cols-2 gap-[17px] xl:grid-cols-4">
+        {STATS.map((stat) => (
+          <li key={stat.label} className="min-w-0">
+            <Link
+              href={stat.href}
+              className="flex h-[109px] flex-col justify-center gap-2 rounded-[14px] border border-border-default px-5 transition-colors hover:bg-surface-subtle"
+            >
+              <span className="text-[13px] leading-[17px] text-text-secondary">
+                {stat.label}
+              </span>
+              <span className="text-2xl leading-[31px] font-semibold text-ink">
+                {stat.value}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        {LISTS.map((list) => (
+          <section
+            key={list.title}
+            className="min-w-0 rounded-[14px] border border-border-default px-5 pt-5 pb-2"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-[15px] leading-5 font-semibold text-ink">
+                {list.title}
+              </h2>
+              <Link
+                href="/bookings"
+                className="text-[13px] font-medium text-text-secondary hover:text-ink"
+              >
+                View all
+              </Link>
+            </div>
+            <ul className="mt-2 divide-y divide-border-default">
+              {list.rows.map((row) => (
+                <li key={row.id} className="flex items-center gap-3 py-3.5">
+                  <Letter name={row.name} size={32} className="text-xs" />
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="text-sm leading-[18px] font-semibold text-ink">
+                      {row.name}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-[13px] leading-4 text-text-secondary">
+                      <KindIcon kind={row.kind} size={13} />
+                      <span className="truncate">{row.when}</span>
+                    </span>
+                  </span>
+                  <span className="text-sm font-medium text-ink">
+                    {rupees(row.price)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
     </div>
@@ -161,7 +247,8 @@ export function HomePage() {
         <p className="mt-[17px] text-sm leading-[18px] text-text-secondary">
           Here’s what’s happening with your page today.
         </p>
-        <Skeleton />
+        {/* The design draws this page as a skeleton behind the call alerts. */}
+        {view ? <Skeleton /> : <Summary />}
         {alert ? null : (
           <p className="mt-6 text-[13px] text-text-tertiary">
             Demo: see the{" "}

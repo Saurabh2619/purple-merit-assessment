@@ -316,12 +316,12 @@ export function BookingsPage() {
                   ))}
                 </div>
               ) : null}
-              <a
-                href="#"
+              <Link
+                href="/bookings/past"
                 className="flex items-center gap-1 text-sm leading-[18px] font-medium text-text-primary hover:text-ink"
               >
                 Past calls <CaretRightIcon size={12} aria-hidden />
-              </a>
+              </Link>
             </div>
 
             <section
@@ -380,6 +380,16 @@ export function BookingsPage() {
                       call={call}
                       phase={phase}
                       onJoin={join}
+                      onDetails={() =>
+                        flash({
+                          text: `${call.name} · ${call.dayLabel} ${call.date} · ${call.time} · ${rupees(call.price)} paid`,
+                        })
+                      }
+                      onReschedule={() =>
+                        flash({
+                          text: `${call.name.split(" ")[0]} was asked to pick a new time`,
+                        })
+                      }
                       onCancel={() => setOverlay({ kind: "cancel", id: call.id })}
                     />
                   ))

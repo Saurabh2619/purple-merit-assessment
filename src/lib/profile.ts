@@ -1,6 +1,11 @@
 /** Creator profile and site look, kept in localStorage (no backend). */
 
-const PROFILE_KEY = "creators.profile";
+import { currentUser } from "@/lib/mock-auth";
+
+/** One profile per signed-in user, so coming back skips the setup. */
+const PROFILES_KEY = "creators.profiles";
+/** Where a single profile was kept before; still read for that browser. */
+const OLD_PROFILE_KEY = "creators.profile";
 const SITE_KEY = "creators.site";
 
 export type Profile = {
@@ -49,8 +54,33 @@ function read<T>(key: string): Partial<T> {
   }
 }
 
-export const saveProfile = (profile: Profile) => save(PROFILE_KEY, profile);
-export const readProfile = () => read<Profile>(PROFILE_KEY);
+export function saveProfile(profile: Profile) {
+  const all = read<Record<string, Profile>>(PROFILES_KEY);
+  save(PROFILES_KEY, { ...all, [currentUser()]: profile });
+}
+
+/** Ties a profile saved by an earlier version to the user it belongs to. */
+function adoptOldProfile() {
+  const old = read<Profile>(OLD_PROFILE_KEY);
+  if (!old.username || !currentUser()) return;
+  if (!read<Record<string, Profile>>(PROFILES_KEY)[currentUser()]) {
+    saveProfile(old as Profile);
+  }
+  try {
+    localStorage.removeItem(OLD_PROFILE_KEY);
+  } catch {
+    // Storage can be unavailable.
+  }
+}
+
+export function readProfile(): Partial<Profile> {
+  adoptOldProfile();
+  return read<Record<string, Profile>>(PROFILES_KEY)[currentUser()] ?? {};
+}
+
+/** First visit goes through setup; after that straight to Bookings. */
+export const startPage = () =>
+  readProfile().username ? "/bookings" : "/onboarding/profile";
 export const saveSiteLook = (look: SiteLook) => save(SITE_KEY, look);
 
 export type Account = {
@@ -67,12 +97,6 @@ export type Account = {
 export function readAccountKey() {
   const profile = readProfile();
   if (!profile.username) return "";
-  let user = "";
-  try {
-    user = JSON.parse(localStorage.getItem("creators.session") ?? "{}").user ?? "";
-  } catch {
-    user = "";
-  }
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(" ");
   const account: Account = {
     username: profile.username,
@@ -83,7 +107,7 @@ export function readAccountKey() {
       .slice(0, 2)
       .toUpperCase(),
     name,
-    email: user,
+    email: currentUser(),
   };
   return JSON.stringify(account);
 }

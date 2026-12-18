@@ -89,6 +89,14 @@ Hours, booking rules and days off are kept in the browser after saving.
   own screen; normal use stays on one consistent page.
 - The sidebar also varies between screens in the design (white or grey, fewer
   links). The grey version with all links is used everywhere.
+- The design draws Home as a skeleton behind the call alerts, so the alert links
+  keep it. A normal visit to `/home` shows a short summary instead.
+- Messages, Analytics, Brands & Work, DM Automation, Scheduling Posts, Wallet,
+  Learn & Earn and Past calls have no design. They are simple pages with sample
+  data, so every link works.
+- Setup runs once per account. Signing in again opens Bookings, and `/login`
+  skips ahead while signed in. Log out is in the account menu at the bottom of
+  the sidebar.
 - People in the bookings list show their first letter instead of a photo.
 - The Availability screens come in two versions in the design: a plain
   "Availability" page and an "Availability & pricing" page with tabs. The plain

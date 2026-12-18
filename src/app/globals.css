@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Laptop windows that are too short for the full sidebar. */
+@custom-variant short (@media (max-height: 830px));
+
 @theme inline {
   --font-sans: var(--font-geist);
   --font-body: var(--font-inter);

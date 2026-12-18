@@ -61,6 +61,23 @@ export function startSession(user: string) {
   }
 }
 
+/** Who is signed in, or "" when nobody is. */
+export function currentUser(): string {
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_KEY) ?? "{}")?.user ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function endSession() {
+  try {
+    localStorage.removeItem(SESSION_KEY);
+  } catch {
+    // See createAccount.
+  }
+}
+
 /** Keeps the 10 local digits from typed or pasted Indian numbers. */
 export function phoneDigits(value: string) {
   let digits = value.replace(/^\s*\+91/, "").replace(/\D/g, "");

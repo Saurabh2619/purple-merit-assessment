@@ -268,9 +268,11 @@ export function RequestCard({
 function RowMenu({
   call,
   onCancel,
+  onReschedule,
 }: {
   call: UpcomingCall;
   onCancel: () => void;
+  onReschedule: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -304,7 +306,10 @@ function RowMenu({
           <button
             type="button"
             role="menuitem"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              setOpen(false);
+              onReschedule();
+            }}
             className="rounded-md px-3 py-2 text-left text-[13px] text-text-primary hover:bg-[#f5f6f9]"
           >
             Reschedule
@@ -331,10 +336,14 @@ export function UpcomingRow({
   phase,
   onCancel,
   onJoin,
+  onDetails,
+  onReschedule,
 }: {
   call: UpcomingCall;
   phase: CallPhase;
   onCancel: () => void;
+  onDetails: () => void;
+  onReschedule: () => void;
   onJoin: () => void;
 }) {
   return (
@@ -405,9 +414,12 @@ export function UpcomingRow({
             </span>
           )
         ) : (
-          <OutlineButton className="!h-[35px] w-[74px] max-sm:hidden">Details</OutlineButton>
+          <OutlineButton
+            onClick={onDetails}
+            className="!h-[35px] w-[74px] max-sm:hidden"
+          >Details</OutlineButton>
         )}
-        <RowMenu call={call} onCancel={onCancel} />
+        <RowMenu call={call} onCancel={onCancel} onReschedule={onReschedule} />
       </div>
     </li>
   );
@@ -496,8 +508,8 @@ export function NextCallCard({
 
 export function AgentCard() {
   return (
-    <a
-      href="#"
+    <Link
+      href="/brands"
       className="flex h-[60px] items-center gap-3 rounded-xl border border-border-default bg-white pr-[19px] pl-[17px] transition-colors hover:bg-surface-subtle"
     >
       <SparkleIcon size={16} className="shrink-0 text-ink" aria-hidden />
@@ -507,7 +519,7 @@ export function AgentCard() {
       <span className="flex shrink-0 items-center gap-1 text-[13px] font-semibold text-ink">
         View all <CaretRightIcon size={11} aria-hidden />
       </span>
-    </a>
+    </Link>
   );
 }
 

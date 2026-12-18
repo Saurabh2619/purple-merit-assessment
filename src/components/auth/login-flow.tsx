@@ -14,6 +14,7 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { OtpInput, emptyOtp } from "@/components/auth/otp-input";
 import { GoogleIcon } from "@/components/auth/social-icons";
 import {
+  currentUser,
   DEMO_EMAIL,
   DEMO_OTP,
   accountExists,
@@ -25,6 +26,7 @@ import {
   phoneDigits,
   startSession,
 } from "@/lib/mock-auth";
+import { readProfile, startPage } from "@/lib/profile";
 
 type Step =
   "email" | "phone" | "password" | "create" | "reset" | "inbox" | "otp";
@@ -92,7 +94,15 @@ const cardOffset: Record<Step, number> = {
 const RESEND_SECONDS = 30;
 
 export function LoginFlow() {
-  const view = useSearchParams().get("view") ?? "email";
+  const asked = useSearchParams().get("view");
+  const view = asked ?? "email";
+  const router = useRouter();
+
+  // Someone who is already signed in does not need this page.
+  useEffect(() => {
+    if (!asked && currentUser()) router.replace(startPage());
+  }, [asked, router]);
+
   return <Flow key={view} initial={views[view] ?? views.email} />;
 }
 
@@ -115,8 +125,9 @@ function Flow({ initial }: { initial: FlowState }) {
   }
 
   function finish(user: string) {
+    readProfile();
     startSession(user);
-    router.push("/onboarding/profile");
+    router.push(startPage());
   }
 
   function submitEmail(event: FormEvent) {
