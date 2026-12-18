@@ -70,13 +70,19 @@ export function currentUser(): string {
   }
 }
 
-export function endSession() {
+/** Keeps an empty session, which tells "logged out" from "never signed in". */
+export const endSession = () => startSession("");
+
+export function hasLoggedOut() {
   try {
-    localStorage.removeItem(SESSION_KEY);
+    return localStorage.getItem(SESSION_KEY) !== null && !currentUser();
   } catch {
-    // See createAccount.
+    return false;
   }
 }
+
+/** Sets a new password for an account that already exists. */
+export const changeAccountPassword = createAccount;
 
 /** Keeps the 10 local digits from typed or pasted Indian numbers. */
 export function phoneDigits(value: string) {

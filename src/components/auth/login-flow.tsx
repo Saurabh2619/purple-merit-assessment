@@ -14,6 +14,7 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { OtpInput, emptyOtp } from "@/components/auth/otp-input";
 import { GoogleIcon } from "@/components/auth/social-icons";
 import {
+  changeAccountPassword,
   currentUser,
   DEMO_EMAIL,
   DEMO_OTP,
@@ -29,7 +30,14 @@ import {
 import { readProfile, startPage } from "@/lib/profile";
 
 type Step =
-  "email" | "phone" | "password" | "create" | "reset" | "inbox" | "otp";
+  | "email"
+  | "phone"
+  | "password"
+  | "create"
+  | "reset"
+  | "inbox"
+  | "new-password"
+  | "otp";
 
 type FlowState = {
   step: Step;
@@ -88,6 +96,7 @@ const cardOffset: Record<Step, number> = {
   create: 213,
   reset: 229,
   inbox: 229,
+  "new-password": 213,
   otp: 193,
 };
 
@@ -97,13 +106,17 @@ export function LoginFlow() {
   const asked = useSearchParams().get("view");
   const view = asked ?? "email";
   const router = useRouter();
+  const [visit, setVisit] = useState(0);
+
+  // Pages stay in memory after leaving; a new visit starts with an empty form.
+  useEffect(() => () => setVisit((count) => count + 1), []);
 
   // Someone who is already signed in does not need this page.
   useEffect(() => {
     if (!asked && currentUser()) router.replace(startPage());
   }, [asked, router]);
 
-  return <Flow key={view} initial={views[view] ?? views.email} />;
+  return <Flow key={`${view}-${visit}`} initial={views[view] ?? views.email} />;
 }
 
 function Flow({ initial }: { initial: FlowState }) {
@@ -151,7 +164,8 @@ function Flow({ initial }: { initial: FlowState }) {
   function submitNewAccount(event: FormEvent) {
     event.preventDefault();
     if (!isStrongPassword(password)) return setError(true);
-    createAccount(email, password);
+    if (step === "new-password") changeAccountPassword(email, password);
+    else createAccount(email, password);
     finish(email);
   }
 
@@ -294,19 +308,30 @@ function Flow({ initial }: { initial: FlowState }) {
         </StepForm>
       )}
 
-      {step === "create" && (
-        <StepForm onSubmit={submitNewAccount} onBack={() => goTo("email")}>
+      {(step === "create" || step === "new-password") && (
+        <StepForm
+          onSubmit={submitNewAccount}
+          onBack={() => goTo(step === "create" ? "email" : "inbox")}
+        >
           {emailBar}
-          <StepHeading title="Create a password">
-            You&apos;re creating a new Creators.app account.
-          </StepHeading>
+          {step === "create" ? (
+            <StepHeading title="Create a password">
+              You&apos;re creating a new Creators.app account.
+            </StepHeading>
+          ) : (
+            <StepHeading title="Set a new password">
+              You&apos;ll use it the next time you log in.
+            </StepHeading>
+          )}
           <div className="flex flex-col gap-3">
             <TextField
               id="new-password"
               type="password"
               aria-label="New password"
               autoComplete="new-password"
-              placeholder="Create a password"
+              placeholder={
+                step === "create" ? "Create a password" : "New password"
+              }
               value={password}
               defaultVisible={initial.password === "weak123"}
               invalid={error}
@@ -331,7 +356,7 @@ function Flow({ initial }: { initial: FlowState }) {
             )}
           </div>
           <PrimaryButton type="submit" disabled={!isStrongPassword(password)}>
-            Create Account
+            {step === "create" ? "Create Account" : "Save and Log In"}
           </PrimaryButton>
         </StepForm>
       )}
@@ -375,6 +400,18 @@ function Flow({ initial }: { initial: FlowState }) {
               Resend link
             </button>
           </p>
+          {initial.step === "inbox" ? null : (
+            <p className="font-body text-[13px] leading-[18px] text-text-secondary">
+              This demo doesn&apos;t send emails.{" "}
+              <button
+                type="button"
+                onClick={() => goTo("new-password")}
+                className="font-semibold text-ink underline"
+              >
+                Open the reset link
+              </button>
+            </p>
+          )}
         </StepForm>
       )}
 

@@ -1,6 +1,6 @@
 /** Creator profile and site look, kept in localStorage (no backend). */
 
-import { currentUser } from "@/lib/mock-auth";
+import { currentUser, hasLoggedOut } from "@/lib/mock-auth";
 
 /** One profile per signed-in user, so coming back skips the setup. */
 const PROFILES_KEY = "creators.profiles";
@@ -76,6 +76,16 @@ function adoptOldProfile() {
 export function readProfile(): Partial<Profile> {
   adoptOldProfile();
   return read<Record<string, Profile>>(PROFILES_KEY)[currentUser()] ?? {};
+}
+
+/**
+ * Where a dashboard page should send this visitor, or "" to stay. Someone who
+ * never signed in stays and sees the demo creator, so shared links work.
+ */
+export function dashboardRedirect() {
+  if (currentUser()) return readProfile().username ? "" : "/onboarding/profile";
+  const known = Object.keys(read(PROFILES_KEY)).length > 0;
+  return hasLoggedOut() || known ? "/login" : "";
 }
 
 /** First visit goes through setup; after that straight to Bookings. */

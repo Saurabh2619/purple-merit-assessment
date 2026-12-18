@@ -102,3 +102,12 @@
     background: #d1d1d6;
   }
 }
+
+/* Chrome paints saved emails and passwords blue; keep the field white. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-primary);
+  caret-color: var(--color-text-primary);
+  box-shadow: 0 0 0 1000px #fff inset;
+}

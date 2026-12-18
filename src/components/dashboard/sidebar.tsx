@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -65,6 +66,7 @@ const noop = () => () => {};
 export function Sidebar({ active }: { active: string }) {
   const key = useSyncExternalStore(noop, readAccountKey, () => "");
   const account: Partial<Account> = key ? JSON.parse(key) : {};
+  // Nobody signed in: the demo creator from the design.
   const username = account.username || "aanya";
   const initials = account.initials || "AK";
   const name = account.name || "Karina Dang";
@@ -139,6 +141,7 @@ export function Sidebar({ active }: { active: string }) {
 }
 
 function AccountMenu({ name, email }: { name: string; email: string }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -150,6 +153,8 @@ function AccountMenu({ name, email }: { name: string; email: string }) {
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, [open]);
+
+  useEffect(() => () => setOpen(false), []);
 
   const item =
     "rounded-md px-3 py-2 text-left text-[13px] hover:bg-[#f5f6f9]";
@@ -169,9 +174,7 @@ function AccountMenu({ name, email }: { name: string; email: string }) {
             type="button"
             onClick={() => {
               endSession();
-              // A full load, so the sign-in form starts empty.
-              // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-              window.location.assign("/login");
+              router.replace("/login");
             }}
             className={`${item} text-danger`}
           >

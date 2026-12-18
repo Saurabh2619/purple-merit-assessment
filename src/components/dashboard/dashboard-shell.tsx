@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { Sidebar } from "@/components/dashboard/sidebar";
+import { dashboardRedirect } from "@/lib/profile";
 
 /** Desktop: fixed 266px sidebar. Below lg: a top bar with a drawer. */
 export function DashboardShell({
@@ -15,6 +17,26 @@ export function DashboardShell({
   overlay?: ReactNode;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
+
+  // Review links (?view=) always open, whoever is signed in.
+  useEffect(() => {
+    const check = () => {
+      const reviewing = new URLSearchParams(window.location.search).has("view");
+      const target = reviewing ? "" : dashboardRedirect();
+      if (target) router.replace(target);
+    };
+    check();
+    // The browser can restore this page after a log out, here or in another tab.
+    window.addEventListener("pageshow", check);
+    window.addEventListener("storage", check);
+    return () => {
+      window.removeEventListener("pageshow", check);
+      window.removeEventListener("storage", check);
+      // Pages stay in memory after leaving, so close the menu on the way out.
+      setMenuOpen(false);
+    };
+  }, [router]);
 
   return (
     <div className="min-h-dvh bg-white font-sans">
@@ -46,7 +68,12 @@ export function DashboardShell({
             className="absolute inset-0 bg-black/30"
             onClick={() => setMenuOpen(false)}
           />
-          <div className="relative h-full w-[266px] max-w-[85vw]">
+          <div
+            className="relative h-full w-[266px] max-w-[85vw]"
+            onClick={(event) => {
+              if ((event.target as Element).closest("a")) setMenuOpen(false);
+            }}
+          >
             <Sidebar active={active} />
             <button
               type="button"

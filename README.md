@@ -97,6 +97,10 @@ Hours, booking rules and days off are kept in the browser after saving.
 - Setup runs once per account. Signing in again opens Bookings, and `/login`
   skips ahead while signed in. Log out is in the account menu at the bottom of
   the sidebar.
+- No emails are sent, so "Check your inbox" has a demo link that opens a small
+  "Set a new password" step (not in the design).
+- Dashboard pages open with the demo creator for a new visitor. After logging
+  out they go to `/login`; `?view=` links always open.
 - People in the bookings list show their first letter instead of a photo.
 - The Availability screens come in two versions in the design: a plain
   "Availability" page and an "Availability & pricing" page with tabs. The plain
